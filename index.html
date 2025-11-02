@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Github Repo Finder</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fab fa-github"></i>
+                <span>RepoFinder</span>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                    <span>Night Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Discover Amazing 
+                    <span class="gradient-text">GitHub Repositories</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Find, explore, and analyze the best open-source projects on GitHub
+                </p>
+                
+                <!-- Search Section -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Enter username or repository name..."
+                            class="search-input"
+                        >
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Search Type Toggle -->
+                    <div class="search-type">
+                        <label class="radio-label">
+                            <input type="radio" name="searchType" id="searchUser" value="user" checked>
+                            <span class="radio-custom"></span>
+                            Search Users
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="searchType" id="searchRepo" value="repo">
+                            <span class="radio-custom"></span>
+                            Search Repositories
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fas fa-database stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalRepos">0</span>
+                        <span class="stat-label">Repositories Found</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalUsers">0</span>
+                        <span class="stat-label">Users Searched</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bolt stat-icon"></i>
+                    <div class="stat-info">
+                        <span class="stat-number" id="apiCalls">0</span>
+                        <span class="stat-label">API Calls</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="resultsTitle">Search Results</h2>
+                <div class="results-info">
+                    <span id="resultsCount">0 results</span>
+                </div>
+            </div>
+            
+            <!-- Results Grid -->
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be displayed here -->
+            </div>
+            
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p>Searching GitHub...</p>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-search empty-icon"></i>
+                <h3>No results found</h3>
+                <p>Try searching for a GitHub username or repository</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState">
+                <i class="fas fa-exclamation-triangle error-icon"></i>
+                <h3>Something went wrong</h3>
+                <p id="errorMessage">Please try again later</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>RepoFinder</h4>
+                    <p>Discover the world of open source, one repository at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>GitHub API</h4>
+                    <p>Powered by GitHub REST API v3</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://github.com/abdelrahmanfathyradwan" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/abdelrahmanfathyradwan" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <br>&copy; 2025 RepoFinder created by <strong>Abdelrahman Fathi </strong>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
